@@ -96,7 +96,7 @@ r10 = 0.5 + 0.25 * u(2299:2426);% draws 2298-2425
 
 % Which box shows each draw, one character per draw (read from the figure):
 % n = tdTomato(-) vs. tdTomato(-), p = tdTomato(-) vs. tdTomato(+),
-% x = tdTomato(+) vs. tdTomato(+), '-' = no dot of the figure equals this value.
+% x = tdTomato(+) vs. tdTomato(+), '-' = no dot of the box is paired with this draw in drawing order.
 b1  = 'nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn-nnnnnnnnnnnnnnnnnnnnnnnnnn-nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn-nnnnnnnnnnnnnnnnnnnnnnnn-nnnnnn--nnnnnnnnnn-nnn-nnnn-n--nn-nnnnnnnnnnn--nn-nnnnnnnnnn-n';
 b2  = 'pppppnpnnnpnnnnpnnnpnnnpnnnpppppppppppppppppppppnnnnpnpppppnnnnpnpnnpnnnnnnnppp';
 b3  = 'pppppppppnnnppnppppppnnnnpnpnnpnnnnnpnnnnpnnnnpnpnpnpnnpnnpnpnnnnnnppppnpnnpnnnpnnppppnpppppppnnppnnnppppnnppnppppppppppnnnpnnnnpnpnp';
@@ -119,7 +119,7 @@ post_pp = r10(b10 == 'x');                   % Post-ec5, tdTomato(+) vs. tdTomat
 ```
 
 - **Distributions.** Every run is uniform on a round interval: [0, 0.32] (Pre-ec5), [0, 0.25] and [0.1, 0.4] (Initial-ec5, tdTomato(-) boxes), [0.1, 0.4] (Initial-ec5, tdTomato(+) vs. tdTomato(+)), [0.7, 0.85], [0.6, 0.69], [0.4, 0.55], [0.54, 0.60] and [0.4, 0.56] (Post-ec5, tdTomato(-) boxes) and [0.5, 0.75] (Post-ec5, tdTomato(+) vs. tdTomato(+)).
-- **Stream positions.** One stream, seeded once: draws 2-201, 1152-1230, 1365-1497, 1498-1597, 1700-1897, 1898-1997, 1998-2097, 2098-2197, 2198-2247 and 2298-2425 (0-based). Draws 0-1, 202-1151, 1231-1364, 1598-1699 and 2248-2297 equal no dot (`checks.py`, item 2).
+- **Stream positions.** One stream, seeded once: draws 2-201, 1152-1230, 1365-1497, 1498-1597, 1700-1897, 1898-1997, 1998-2097, 2098-2197, 2198-2247 and 2298-2425 (0-based). Draws 0-1, 202-1151, 1231-1364, 1598-1699 and 2248-2297 are paired with no dot (`checks.py`, item 2).
 - **The split between boxes.** In the Initial-ec5 and Post-ec5 runs, consecutive draws go to the tdTomato(-) vs. tdTomato(-) or the tdTomato(-) vs. tdTomato(+) box, keeping their order within each box. In the two Initial-ec5 runs every one of the 212 draws is a dot of one of the two boxes. The split is read from the figure (the strings `b2`-`b8`, written by `match_draws.py`); no rule that produces it was found.
 - **Repeated dots.** Pre-ec5 dots 301-305 repeat dots 276-280 (draws 177-181).
 - **Not reproduced.** 356 dots: the first 41-101 dots of five boxes (291 dots, item 5), 60 dots inside the runs (item 4), one dot between two runs (Post-ec5 tdTomato(-) vs. tdTomato(+) dot 102) and the last dot of four boxes. They are grey in the overlay.
@@ -167,7 +167,7 @@ Supplemental Figure 3 of Escobar et al. 2024 (CC BY 4.0), with markers added.
 ## Supporting observations (`python checks.py`)
 
 1. **Reading the PDF.** 1,405 dots in 7 boxes (307, 149, 177, 50, 233, 361, 128). Six y-axis ticks, 43.753-43.758 pt apart; largest residual of the straight-line calibration 7.3e-6.
-2. **Draws accounted for.** Of the 1,188 draws in the ten runs, 1,044 equal a dot. All 79 and 133 draws of the two Initial-ec5 runs do; 5-28 draws of each other run do not.
+2. **Draws accounted for.** Of the 1,188 draws in the ten runs, 1,044 are paired with a dot. All 79 and 133 draws of the two Initial-ec5 runs do; 5-28 draws of each other run do not.
 3. **Controls.** The same matching (same runs, constants and tolerance) with seeds 5480-5488 and 5490-5499 pairs 18-33 dots (mean 24.8), against 1,044 with seed 5489.
 4. **Dots inside a run that are not reproduced.** 60 dots. 29 of them equal the unused draw at their place plus a two-decimal constant (23: +0.02, +0.04, +0.07, +0.10, +0.12, +0.13, +0.16, +0.18, +0.20, +0.25, +0.30, +0.40) or times 10 or 100 (6, all in Pre-ec5). For example Initial-ec5 tdTomato(+) vs. tdTomato(+) dots 3, 24, 32, 38 and 43, the five highest of that box, are draws 2201, 2222, 2230, 2236 and 2241 plus 0.20, 0.30, 0.25, 0.12 and 0.40. 11 tdTomato(-) vs. tdTomato(+) dots of Initial-ec5 (including the highest dot of the figure, 0.888) sit between dots whose draws are consecutive. One Post-ec5 dot (tdTomato(-) vs. tdTomato(+) dot 225) is 6e-5 from the draw at its place.
 5. **Start of each box, and repeats.** Dots 0-100 (Pre-ec5), 0-47 and 0-52 (Initial-ec5, blue and purple), 0-40 and 0-47 (Post-ec5, blue and purple) are not reproduced. Within these stretches, runs of 2-4 dots recur later in the same box at identical heights (to 0.0001 pt), for example Initial-ec5 blue dots 0-3 as dots 12-15 and Pre-ec5 dots 11-13 as dots 71-73; 143 of the 1,405 dots share their exact height with another dot.
@@ -181,7 +181,7 @@ Supplemental Figure 3 of Escobar et al. 2024 (CC BY 4.0), with markers added.
 
 - **The first 41-101 dots of five boxes** and the other unreproduced dots (356 in all). No generator in the screen's index reproduces them. They contain repeated runs of identical heights (item 5). They may be measured values, edited values or output of something not indexed.
 - **How the draws were split** between the two tdTomato(-) boxes of each time period (`b2`-`b8`). No threshold on neighbouring draws produces it.
-- **Unused draws:** 0-1, 202-1151, 1231-1364, 1598-1699 and 2248-2297, and the 144 draws inside the runs that equal no dot.
+- **Unused draws:** 0-1, 202-1151, 1231-1364, 1598-1699 and 2248-2297, and the 144 draws inside the runs that are paired with no dot.
 - **Dots that differ from their draw by a constant** (item 4). The figure alone does not show how they were changed. The other 31 of the 60 dots inside runs either have no unused draw in their place (11 Initial-ec5 dots) or differ from it by amounts that are not round.
 - **Fig. 3e** of the article plots the same comparison as a raster image; it was not compared dot for dot.
 

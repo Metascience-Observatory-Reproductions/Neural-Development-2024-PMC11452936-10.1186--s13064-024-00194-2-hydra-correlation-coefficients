@@ -50,7 +50,7 @@ used = Counter()
 for name, lo, hi, a, b, boxes in M.RANGES:
     ks = [int(p["draw"]) for p in pairs if p["run"] == name]
     used.update(ks)
-    print(f"   {name:3s} draws {lo:4d}-{hi:4d} ({hi - lo + 1:3d}), {a:g} + {b:g}*u: {len(ks):3d} draws equal a dot, "
+    print(f"   {name:3s} draws {lo:4d}-{hi:4d} ({hi - lo + 1:3d}), {a:g} + {b:g}*u: {len(ks):3d} draws are paired with a dot, "
           f"{hi - lo + 1 - len(ks):2d} do not")
 gaps, k = [], 0
 while k < 2426:
@@ -63,7 +63,7 @@ while k < 2426:
     if j - k + 1 >= 10:
         gaps.append(f"{k}-{j} ({j - k + 1})")
     k = j + 1
-print(f"   Draws 0-1 and these stretches of 10 or more draws equal no dot: {', '.join(gaps)}.")
+print(f"   Draws 0-1 and these stretches of 10 or more draws are paired with no dot: {', '.join(gaps)}.")
 print(f"   Reproduced dots per box: " + ", ".join(
     f"{short[p]} {sum(1 for d in reproduced if d[0] == p)}/{len(pts[p])}" for p in PANELS))
 
